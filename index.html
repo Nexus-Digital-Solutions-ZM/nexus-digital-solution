@@ -995,6 +995,58 @@
           </div>
         </div>
 
+        <!-- PROJECT CARD: BUSLINK -->
+        <div class="project-card fade-up">
+          <div class="project-card-header">
+            <span class="project-client-badge">SaaS · Transport &amp; Ticketing</span>
+            <span class="project-year">2026</span>
+          </div>
+          <div class="project-logo-area">
+            <span class="project-logo-initials">BUS</span>
+          </div>
+          <div class="project-card-body">
+            <div class="project-name">BusLink</div>
+            <div class="project-tagline">Every Seat, Tracked From Booking to Boarding</div>
+            <p class="project-desc">
+              A multi-tenant ticketing and tracking platform for bus operators — covering online and
+              counter bookings, on-bus sales, segment-aware seat maps for routes with intermediate stops,
+              mobile money payments, QR ticket validation, and live trip tracking for passengers.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">Next.js</span>
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">Redis</span>
+              <span class="tech-tag">AWS</span>
+            </div>
+            <div class="project-metrics">
+              <div class="project-metric">
+                <div class="project-metric-val">Multi</div>
+                <div class="project-metric-label">Operator Ready</div>
+              </div>
+              <div class="project-metric">
+                <div class="project-metric-val">3</div>
+                <div class="project-metric-label">Role Apps</div>
+              </div>
+              <div class="project-metric">
+                <div class="project-metric-val">Live</div>
+                <div class="project-metric-label">Trip Tracking</div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card-footer">
+            <div class="project-status">
+              <div class="project-status-dot amber"></div>
+              <span>Pilot Open</span>
+            </div>
+            <button type="button" class="project-link" onclick="showPage('home');scrollToSection('consult');">
+              <span>Request a Demo</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </button>
+          </div>
+        </div>
+
         <!-- PROJECT CARD: TZDA -->
         <div class="project-card fade-up">
           <div class="project-card-header">
@@ -1465,6 +1517,89 @@
             <div class="case-result">
               <span class="case-result-icon">✅</span>
               <div class="case-result-text"><strong>Custom Domain</strong>Deployed on Vercel at throneoffamiliesandnations.org</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Study: BusLink -->
+  <section class="case-study-section">
+    <div class="container">
+      <div class="section-header fade-up" style="text-align:left;margin-bottom:2.5rem;">
+        <div class="tag">Case Study</div>
+        <h2 class="section-title">Deep Dive: <span class="accent">BusLink</span></h2>
+      </div>
+
+      <div class="case-study-panel fade-up">
+        <div class="case-study-header">
+          <div class="case-study-title-group">
+            <div class="case-study-label">Case Study 005</div>
+            <div class="case-study-name">BusLink — Bus Ticketing &amp; Live Tracking Platform</div>
+          </div>
+          <div class="case-live-badge amber">
+            <div class="case-live-dot amber"></div>
+            <span>In Active Development · Pilot Open</span>
+          </div>
+        </div>
+
+        <div class="case-study-body">
+
+          <div class="case-col">
+            <div class="case-col-label">Brief &amp; Challenge</div>
+            <div class="case-item">Bus operators still run on paper logs, with no reliable record of which seats are sold, where passengers board, or who is on the bus.</div>
+            <div class="case-item">Routes with intermediate stops mean a seat must be tracked by segment, not just per trip, so a seat can be resold once a passenger alights.</div>
+            <div class="case-item">Many passengers buy at a counter or on the bus, so the system had to cover online, branch and on-bus sales, not just a booking website.</div>
+            <div class="case-item">Mobile money is the default way to pay, and conductors often work with patchy connectivity.</div>
+            <div class="case-col-label" style="margin-top:1.5rem;">Tech Stack</div>
+            <div class="case-stack">
+              <span class="stack-pill">Next.js</span>
+              <span class="stack-pill">TypeScript</span>
+              <span class="stack-pill">FastAPI</span>
+              <span class="stack-pill">PostgreSQL</span>
+              <span class="stack-pill">Redis</span>
+              <span class="stack-pill">WebSockets</span>
+              <span class="stack-pill">AWS</span>
+            </div>
+          </div>
+
+          <div class="case-col" style="background:rgba(10,22,40,0.6);">
+            <div class="case-col-label">Solution &amp; Execution</div>
+            <div class="case-item">Rebuilt a three-app prototype as one multi-tenant platform with schema-per-tenant isolation and role-based views for operators, conductors and travellers.</div>
+            <div class="case-item">Built a segment-aware seat map, so every seat is accounted for between every pair of stops, including roadside pickups recorded by the conductor.</div>
+            <div class="case-item">Issued QR tickets with short, unambiguous ticket numbers that conductors validate by scan or manual entry.</div>
+            <div class="case-item">Integrated mobile money collections through the Lipila payment aggregator, with auto-expiry for unpaid seat holds.</div>
+            <div class="case-item">Added GPS-based trip progress with a geofence auto-advance and a manual fallback, feeding a live map for passengers.</div>
+            <div class="case-item">Gave the conductor app an offline mode that queues sales, validations and location pings, then syncs when the connection returns.</div>
+          </div>
+
+          <div class="case-col">
+            <div class="case-col-label">Deliverables &amp; Status</div>
+            <div class="case-result">
+              <span class="case-result-icon">✅</span>
+              <div class="case-result-text"><strong>Online, Branch &amp; On-Bus Sales</strong>Three ticket flows on one seat inventory</div>
+            </div>
+            <div class="case-result">
+              <span class="case-result-icon">✅</span>
+              <div class="case-result-text"><strong>Mobile Money Payments</strong>Collections tested end to end through Lipila</div>
+            </div>
+            <div class="case-result">
+              <span class="case-result-icon">✅</span>
+              <div class="case-result-text"><strong>QR Tickets &amp; Validation</strong>Shareable tickets and conductor-side checks</div>
+            </div>
+            <div class="case-result">
+              <span class="case-result-icon">✅</span>
+              <div class="case-result-text"><strong>Live Tracking</strong>Passenger map fed by GPS trip progress</div>
+            </div>
+            <div class="case-result">
+              <span class="case-result-icon">✅</span>
+              <div class="case-result-text"><strong>Offline-Capable Conductor App</strong>Queues actions and syncs on reconnect</div>
+            </div>
+            <div class="case-result">
+              <span class="case-result-icon">🔄</span>
+              <div class="case-result-text"><strong>Pilot Open</strong>Not yet piloted — open to onboarding a first operator partner</div>
             </div>
           </div>
 
