@@ -10,7 +10,8 @@
 (function () {
   'use strict';
 
-  var FORM_ENDPOINT = 'https://formspree.io/f/mkoynllz';
+  // Shared endpoint lives in js/config.js (single source of truth for both forms)
+  var FORM_ENDPOINT = window.NEXUS && window.NEXUS.formEndpoint;
 
   var form = document.getElementById('consultForm');
   if (!form) return; // section not present on this page
@@ -138,6 +139,7 @@
     var formData = new FormData(form);
     formData.set('priorities', getCheckedPriorities().join(', '));
     formData.set('_subject', 'New Consultation Request — Nexus Digital Solutions');
+    formData.set('form_type', 'consultation');
 
     try {
       var res = await fetch(FORM_ENDPOINT, {
