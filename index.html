@@ -134,10 +134,13 @@
       background: var(--navy-mid);
       border-bottom: 1px solid var(--border);
       padding: 1.5rem 1.75rem 1.25rem;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+      display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: flex-start;
       gap: 1rem;
       position: relative; overflow: hidden;
     }
+    /* On desktop every card header gets the same height, even when one badge is long enough to wrap to two lines,
+       so the logo bands and everything below line up across the row. */
+    @media (min-width: 901px) { .project-card-header { min-height: 5rem; } }
     .project-card-header::after {
       content: '';
       position: absolute; inset: 0;
@@ -151,7 +154,7 @@
       background: rgba(0,200,232,0.1);
       border: 1px solid var(--border);
       color: var(--cyan); padding: 0.25rem 0.65rem;
-      white-space: normal; line-height: 1.4;
+      white-space: normal; line-height: 1.4; min-width: 0;
     }
     .project-year {
       font-family: var(--font-mono);
