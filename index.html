@@ -14,6 +14,36 @@
   <meta property="og:url" content="https://nexus-digital-solution.vercel.app/" />
   <meta property="og:site_name" content="Nexus Digital Solutions" />
   <meta name="twitter:card" content="summary" />
+  <!-- Structured data: organisation + Nexus Ticketing product (helps search engines understand the work page) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://nexus-digital-solution.vercel.app/#org",
+        "name": "Nexus Digital Solutions",
+        "url": "https://nexus-digital-solution.vercel.app/",
+        "logo": "https://nexus-digital-solution.vercel.app/images/nexus_icon_512.png",
+        "email": "nexusdigitalsolutions.zm@gmail.com",
+        "telephone": "+260965956772",
+        "address": { "@type": "PostalAddress", "addressLocality": "Lusaka", "addressCountry": "ZM" },
+        "slogan": "Connecting the Dots. Building the Future."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://nexus-digital-solution.vercel.app/work#nexus-ticketing",
+        "name": "Nexus Ticketing",
+        "description": "Event ticketing and gate-control platform for football, concerts, shows and trade fairs: public ticket shop with mobile money, counter sales, signed QR tickets, offline gate scanning and finance dashboards.",
+        "url": "https://www.nexusticketing.online/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Android",
+        "creator": { "@id": "https://nexus-digital-solution.vercel.app/#org" },
+        "publisher": { "@id": "https://nexus-digital-solution.vercel.app/#org" }
+      }
+    ]
+  }
+  </script>
   <link rel="canonical" id="canonicalLink" href="https://nexus-digital-solution.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#060E1A" />
@@ -1027,6 +1057,60 @@
           </div>
         </div>
 
+        <!-- PROJECT CARD: NEXUS TICKETING -->
+        <div class="project-card fade-up">
+          <div class="project-card-header">
+            <span class="project-client-badge">Product · Event Ticketing</span>
+            <span class="project-year">2026</span>
+          </div>
+          <div class="project-logo-area">
+            <span class="project-logo-initials">NXT</span>
+          </div>
+          <div class="project-card-body">
+            <div class="project-name">Nexus Ticketing</div>
+            <div class="project-tagline">Sell the Tickets. Scan the Gate. Count Every Kwacha.</div>
+            <p class="project-desc">
+              An event ticketing and gate-control platform for football, concerts, shows and trade fairs.
+              Organisers sell through a public shop with mobile money and at the counter, admit each ticket
+              exactly once with signed QR codes and an offline-capable scanner app, and track every kwacha
+              through till sessions, finance dashboards and an AI insights engine.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">Next.js</span>
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">Redis</span>
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Docker</span>
+            </div>
+            <div class="project-metrics">
+              <div class="project-metric">
+                <div class="project-metric-val">Multi</div>
+                <div class="project-metric-label">Organiser Ready</div>
+              </div>
+              <div class="project-metric">
+                <div class="project-metric-val">Signed</div>
+                <div class="project-metric-label">QR Tickets</div>
+              </div>
+              <div class="project-metric">
+                <div class="project-metric-val">Offline</div>
+                <div class="project-metric-label">Gate Scanning</div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card-footer">
+            <div class="project-status">
+              <div class="project-status-dot"></div>
+              <span>Live &amp; Active</span>
+            </div>
+            <a href="https://www.nexusticketing.online/" target="_blank" rel="noopener noreferrer" class="project-link">
+              <span>Visit Site</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
         <!-- PROJECT CARD: BUSLINK -->
         <div class="project-card fade-up">
           <div class="project-card-header">
@@ -1640,6 +1724,90 @@
     </div>
   </section>
 
+  <!-- Case Study: Nexus Ticketing -->
+  <section class="case-study-section">
+    <div class="container">
+      <div class="section-header fade-up" style="text-align:left;margin-bottom:2.5rem;">
+        <div class="tag">Case Study</div>
+        <h2 class="section-title">Deep Dive: <span class="accent">Nexus Ticketing</span></h2>
+      </div>
+
+      <div class="case-study-panel fade-up">
+        <div class="case-study-header">
+          <div class="case-study-title-group">
+            <div class="case-study-label">Case Study 006</div>
+            <div class="case-study-name">Nexus Ticketing — Event Ticketing &amp; Gate Control Platform</div>
+          </div>
+          <div class="case-live-badge">
+            <div class="case-live-dot"></div>
+            <span>Live at nexusticketing.online</span>
+          </div>
+        </div>
+
+        <div class="case-study-body">
+
+          <div class="case-col">
+            <div class="case-col-label">Brief &amp; Challenge</div>
+            <div class="case-item">Football matches, concerts, shows and trade fairs sell tickets through many channels, and each ticket must be admitted exactly once.</div>
+            <div class="case-item">Many organisers share one platform, but each must see only its own sales, staff and data.</div>
+            <div class="case-item">Gates and sales counters often work with patchy connectivity, so scanning and cash sales had to keep working offline.</div>
+            <div class="case-item">Every kwacha needed an audit trail, from till sessions and refunds to the platform fees invoiced to organisers.</div>
+            <div class="case-col-label" style="margin-top:1.5rem;">Tech Stack</div>
+            <div class="case-stack">
+              <span class="stack-pill">Next.js</span>
+              <span class="stack-pill">TypeScript</span>
+              <span class="stack-pill">FastAPI</span>
+              <span class="stack-pill">PostgreSQL</span>
+              <span class="stack-pill">Redis</span>
+              <span class="stack-pill">Flutter</span>
+              <span class="stack-pill">Docker</span>
+            </div>
+          </div>
+
+          <div class="case-col" style="background:rgba(10,22,40,0.6);">
+            <div class="case-col-label">Solution &amp; Execution</div>
+            <div class="case-item">Built a modular FastAPI backend on PostgreSQL with row-level security, so tenant isolation is enforced by the database itself.</div>
+            <div class="case-item">Issued Ed25519-signed QR tickets, with branded PDF tickets, SMS links and 80 mm thermal printing at the counter.</div>
+            <div class="case-item">Designed online-first gate scanning with a signed offline manifest, covering day tickets, multi-day passes and re-entry after an exit scan.</div>
+            <div class="case-item">Opened a public shop with mobile money checkout, plus counter sales, offline cash sales from signed seat blocks, guest lists with claim links and vendor spaces.</div>
+            <div class="case-item">Tracked money with till sessions that compare expected and counted cash, refunds and voids that are never rewritten, and CSV and PDF finance exports.</div>
+            <div class="case-item">Added a Nexus AI insights engine that reads sales data every five minutes to produce forecasts and resale and fraud alerts.</div>
+            <div class="case-item">Shipped one Flutter staff app for the gate scanner and counter point of sale, on Android and the web.</div>
+          </div>
+
+          <div class="case-col">
+            <div class="case-col-label">Deliverables &amp; Status</div>
+            <div class="case-result">
+              <span class="case-result-icon">✅</span>
+              <div class="case-result-text"><strong>Public Ticket Shop</strong>Mobile money checkout and shareable event pages</div>
+            </div>
+            <div class="case-result">
+              <span class="case-result-icon">✅</span>
+              <div class="case-result-text"><strong>Gate Scanner &amp; Counter App</strong>Android and web, with offline mode</div>
+            </div>
+            <div class="case-result">
+              <span class="case-result-icon">✅</span>
+              <div class="case-result-text"><strong>Signed QR Tickets</strong>Tamper-resistant, one entry per ticket</div>
+            </div>
+            <div class="case-result">
+              <span class="case-result-icon">✅</span>
+              <div class="case-result-text"><strong>Finance &amp; Executive Dashboards</strong>Till reconciliation, exports and per-ticket fee invoicing</div>
+            </div>
+            <div class="case-result">
+              <span class="case-result-icon">✅</span>
+              <div class="case-result-text"><strong>Nexus AI Insights</strong>Sales forecasts with resale and fraud alerts</div>
+            </div>
+            <div class="case-result">
+              <span class="case-result-icon">✅</span>
+              <div class="case-result-text"><strong>Multi-Organiser Isolation</strong>Each organisation sees only its own data</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Work Page CTA -->
   <section class="work-cta">
     <div class="container" style="position:relative;z-index:1;">
@@ -1701,7 +1869,7 @@
     work: {
       path: '/work',
       title: 'Our Work | Nexus Digital Solutions',
-      desc: 'Client projects and case studies from Nexus Digital Solutions: Nexus Flow OS, BusLink, TZDA, Elevate Women in Agroecology and Throne Fellowship.'
+      desc: 'Projects and case studies from Nexus Digital Solutions: Nexus Ticketing, Nexus Flow OS, BusLink, TZDA, Elevate Women in Agroecology and Throne Fellowship.'
     }
   };
 
