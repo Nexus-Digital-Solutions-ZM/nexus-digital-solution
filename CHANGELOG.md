@@ -18,6 +18,7 @@ Branch `feat/nexus-ticketing-work-page`. Requested by Simeon Mwale. Content take
 | New case study 006 | Brief & challenge, solution & execution, deliverables, built from the repo README (multi-tenant isolation via PostgreSQL row-level security, Ed25519 signed QR, offline gate manifest, till reconciliation, Nexus AI insights, Flutter staff app) | `index.html` |
 | Work page SEO | `/work` meta description now names Nexus Ticketing first | `index.html` |
 | Structured data | JSON-LD `Organization` and `SoftwareApplication` (Nexus Ticketing) in the head so search engines can connect the product, its URL and the company. No ratings, prices or unverifiable claims | `index.html` |
+| Fix: Work page cards misaligned on desktop | The Flow card's badge ("SaaS · Fuel & Retail Operations") is longer than the others, so with `flex-wrap: wrap` the year dropped onto a second line and made that card's header taller, pushing its logo band and body ~40px lower than the Ticketing and BusLink cards. Fix: header no longer wraps (the badge text wraps inside itself instead) and all headers have a 5rem minimum height at 901px and wider. Mobile is unchanged | `index.html` |
 
 ### To confirm before merging
 - Is Nexus Ticketing actually **live** at `www.nexusticketing.online`? Staging still uses the mock payment provider per the deploy docs. If it is not live yet, change the card status to "Pilot Open" (amber dot) and the case-study badge to "In Active Development".
