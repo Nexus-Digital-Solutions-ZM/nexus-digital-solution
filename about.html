@@ -7,8 +7,16 @@
   <meta name="description" content="Learn about Nexus Digital Solutions — a PACRA-registered Zambian technology company founded by Simeon Mwale, building digital products for Africa." />
   <meta property="og:title" content="About Nexus Digital Solutions" />
   <meta property="og:description" content="Connecting communities to digital opportunity. PACRA registered. Lusaka, Zambia." />
-  <meta property="og:image" content="images/nexus_icon_512.png" />
+  <meta property="og:image" content="https://nexus-digital-solution.vercel.app/images/nexus_icon_512.png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:url" content="https://nexus-digital-solution.vercel.app/about.html" />
+  <meta property="og:site_name" content="Nexus Digital Solutions" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://nexus-digital-solution.vercel.app/about.html" />
   <meta name="theme-color" content="#060E1A" />
+  <link rel="icon" type="image/svg+xml" href="images/nexus_icon_square.svg" />
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="images/nexus_icon_192.png" />
 
@@ -17,6 +25,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: analytics cookies stay OFF until the visitor accepts (see js/consent.js)
+    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    try { if (localStorage.getItem('nx_consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-C2NPXEDQBR');
   </script>
@@ -26,8 +37,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <noscript><style>.fade-up{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <!-- ═══════════════════════════════════════════
      NAVIGATION
@@ -43,9 +56,10 @@
     </a>
 
     <ul class="nav-links">
+      <li><a href="about.html" class="active" aria-current="page">About</a></li>
       <li><a href="index.html#services">Services</a></li>
-      <li><a href="about.html" class="active">About</a></li>
       <li><a href="index.html#why">Why Nexus</a></li>
+      <li><a href="/work">Our Work</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
 
@@ -55,9 +69,9 @@
         <span>Online</span>
       </div>
       <a class="nav-cta" href="index.html#contact">Get in Touch</a>
-      <div class="hamburger" id="hamburger" aria-label="Open menu" role="button" tabindex="0">
+      <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
         <span></span><span></span><span></span>
-      </div>
+      </button>
     </div>
   </div>
 </nav>
@@ -65,10 +79,11 @@
 <!-- Mobile Menu -->
 <div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Navigation menu">
   <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
-  <div class="mobile-nav-header">// NEXUS_NAV_MENU</div>
+  <div class="mobile-nav-header">// Menu</div>
+  <a href="about.html" class="mobile-link" aria-current="page">About</a>
   <a href="index.html#services" class="mobile-link">Services</a>
-  <a href="about.html" class="mobile-link">About</a>
   <a href="index.html#why" class="mobile-link">Why Nexus</a>
+  <a href="/work" class="mobile-link">Our Work</a>
   <a href="index.html#contact" class="mobile-link">Contact</a>
 </div>
 
@@ -76,6 +91,7 @@
 <!-- ═══════════════════════════════════════════
      PAGE HERO
 ═══════════════════════════════════════════ -->
+<main id="main">
 <section class="page-hero">
   <div class="page-hero-grid" aria-hidden="true"></div>
   <div class="page-hero-orb-1" aria-hidden="true"></div>
@@ -302,7 +318,7 @@
 ═══════════════════════════════════════════ -->
 <section class="cta-band">
   <div class="container" style="position:relative;z-index:1;">
-    <div class="tag" style="margin-bottom:1.5rem;">// NEXT_STEP</div>
+    <div class="tag" style="margin-bottom:1.5rem;">Next Step</div>
     <h2 class="section-title">Ready to Build<br><span class="accent">Something</span> Together?</h2>
     <p>Let's connect and turn your idea into a product that works for real people.</p>
     <div class="cta-actions">
@@ -321,6 +337,7 @@
 <!-- ═══════════════════════════════════════════
      FOOTER
 ═══════════════════════════════════════════ -->
+</main>
 <footer>
   <div class="container">
     <div class="footer-inner">
@@ -329,7 +346,8 @@
       </div>
       <div class="footer-copy">
         © 2026 Nexus Digital Solutions · Lusaka, Zambia<br>
-        Connecting the Dots. Building the Future.
+        Connecting the Dots. Building the Future.<br>
+        <button type="button" class="footer-link-btn" data-consent-reopen>Cookie settings</button>
       </div>
       <div class="footer-pacra">PACRA Registered Business Name</div>
     </div>
@@ -352,19 +370,37 @@
   const mobileNav = document.getElementById('mobileNav');
   const mobileClose = document.getElementById('mobileClose');
 
+  let lastFocus = null;
+  const menuFocusables = () => mobileNav.querySelectorAll('a[href], button:not([disabled])');
+  function trapTab(e) {
+    if (e.key !== 'Tab' || !mobileNav.classList.contains('open')) return;
+    const f = menuFocusables();
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
   function openMenu() {
+    lastFocus = document.activeElement;
     mobileNav.classList.add('open');
     hamburger.classList.add('open');
+    hamburger.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    mobileClose.focus();
   }
   function closeMenu() {
+    if (!mobileNav.classList.contains('open')) return;
     mobileNav.classList.remove('open');
     hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
+  document.addEventListener('keydown', trapTab);
 
   hamburger.addEventListener('click', openMenu);
-  hamburger.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' ') openMenu(); });
   mobileClose.addEventListener('click', closeMenu);
   document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMenu));
   document.addEventListener('keydown', e => { if(e.key==='Escape') closeMenu(); });
@@ -383,5 +419,6 @@
 })();
 </script>
 
+<script src="js/consent.js"></script>
 </body>
 </html>
