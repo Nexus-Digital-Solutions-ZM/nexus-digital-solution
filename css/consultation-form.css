@@ -379,4 +379,15 @@
   .consult-header, .consult-body { padding-left: 1.5rem; padding-right: 1.5rem; }
   .consult-trust { padding: 1.25rem 1.5rem; }
   .consult-title { font-size: 1.15rem; }
+  /* 16px stops iOS Safari from zooming the page on focus */
+  .consult-input, .consult-select { font-size: 16px; }
+  /* stack the action buttons so "Request Consultation" never overflows */
+  .consult-actions { flex-direction: column-reverse; align-items: stretch; }
+  .consult-btn-next, .consult-btn-submit { justify-content: center; margin-left: 0; }
+  .consult-btn-back { justify-content: center; }
+  .consult-btn-back:disabled { display: none; }
+  .consult-steps { flex-wrap: wrap; }
+}
+@media (max-width: 900px) {
+  .consult-panel { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
