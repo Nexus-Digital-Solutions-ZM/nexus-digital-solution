@@ -8,6 +8,24 @@ Production site: https://nexus-digital-solution.vercel.app/
 - Decisions we have not made yet stay in the "Open items" list of the latest version until resolved.
 - v2.1-v2.3 were built before this convention and were committed afterwards by area (see `git log`); v2.4 onward follows it.
 
+## v2.5 — Nexus Ticketing on the Work page + SEO (2026-11-30)
+
+Branch `feat/nexus-ticketing-work-page`. Requested by Simeon Mwale. Content taken from the Nexus-ticketing repo README, docs and brand kit; nothing invented.
+
+| Change | Detail | Files |
+|---|---|---|
+| New project card | "Nexus Ticketing" (badge Product · Event Ticketing, tagline, description, 7 tech tags, 3 metrics, "Live & Active" status, Visit Site link to `https://www.nexusticketing.online/`). Placed before BusLink | `index.html` |
+| New case study 006 | Brief & challenge, solution & execution, deliverables, built from the repo README (multi-tenant isolation via PostgreSQL row-level security, Ed25519 signed QR, offline gate manifest, till reconciliation, Nexus AI insights, Flutter staff app) | `index.html` |
+| Work page SEO | `/work` meta description now names Nexus Ticketing first | `index.html` |
+| Structured data | JSON-LD `Organization` and `SoftwareApplication` (Nexus Ticketing) in the head so search engines can connect the product, its URL and the company. No ratings, prices or unverifiable claims | `index.html` |
+
+### To confirm before merging
+- Is Nexus Ticketing actually **live** at `www.nexusticketing.online`? Staging still uses the mock payment provider per the deploy docs. If it is not live yet, change the card status to "Pilot Open" (amber dot) and the case-study badge to "In Active Development".
+- Links point to the public site `https://www.nexusticketing.online/`, not the back-office host `app.nexusticketing.online` (corrected after review).
+- No client is named. Add one only with the client's permission.
+- Case-study numbering: 006 is appended after BusLink; the existing order (002, 001, 003, 004, 005) is still unresolved (see v2.3 open items).
+- Ticketing-site SEO (titles, Open Graph, sitemap, robots, speed) lives in the Nexus-ticketing repo and is a separate piece of work.
+
 ## v2.4 — Orbit visibility, metric card bug, scroll-start flash (2026-11-30)
 
 | Issue | Cause | Fix | Files |
