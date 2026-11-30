@@ -8,9 +8,16 @@
   <meta name="keywords" content="Nexus Digital Solutions, Zambia tech, software development, fintech Zambia, digital solutions Lusaka, IT consulting Zambia" />
   <meta property="og:title" content="Nexus Digital Solutions" />
   <meta property="og:description" content="Connecting the Dots. Building the Future. — Zambian technology company building for Africa." />
-  <meta property="og:image" content="images/nexus_icon_512.png" />
+  <meta property="og:image" content="https://nexus-digital-solution.vercel.app/images/nexus_icon_512.png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:url" content="https://nexus-digital-solution.vercel.app/" />
+  <meta property="og:site_name" content="Nexus Digital Solutions" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" id="canonicalLink" href="https://nexus-digital-solution.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#060E1A" />
+  <link rel="icon" type="image/svg+xml" href="images/nexus_icon_square.svg" />
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="images/nexus_icon_192.png" />
 
@@ -19,6 +26,9 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: analytics cookies stay OFF until the visitor accepts (see js/consent.js)
+    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    try { if (localStorage.getItem('nx_consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-C2NPXEDQBR');
   </script>
@@ -29,6 +39,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/consultation-form.css" />
+  <noscript><style>.fade-up{opacity:1!important;transform:none!important}</style></noscript>
+  <script src="js/config.js"></script>
+  <!-- /work is served by this same page (see vercel.json); show the right view before first paint -->
+  <script>if (/^\/work\/?$/.test(location.pathname)) document.documentElement.classList.add('route-work');</script>
+  <style>.route-work #nx-home{display:none}.route-work #nx-work{display:block}</style>
 
   <style>
     /* ── PAGE SWITCHING ── */
@@ -57,7 +72,7 @@
     .projects-section { padding: 6rem 0; }
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
       gap: 0;
       background: var(--border);
       border: 1px solid var(--border);
@@ -89,7 +104,7 @@
       background: var(--navy-mid);
       border-bottom: 1px solid var(--border);
       padding: 1.5rem 1.75rem 1.25rem;
-      display: flex; justify-content: space-between; align-items: flex-start;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
       gap: 1rem;
       position: relative; overflow: hidden;
     }
@@ -106,7 +121,7 @@
       background: rgba(0,200,232,0.1);
       border: 1px solid var(--border);
       color: var(--cyan); padding: 0.25rem 0.65rem;
-      white-space: nowrap;
+      white-space: normal; line-height: 1.4;
     }
     .project-year {
       font-family: var(--font-mono);
@@ -384,26 +399,42 @@
     }
 
     /* ── RESPONSIVE WORK PAGE ── */
-    @media (max-width: 900px) {
+    @media (max-width: 1024px) {
       .case-study-body { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
       .projects-grid { grid-template-columns: 1fr; }
+      .projects-section { padding: 4rem 0; }
+      .work-hero { min-height: 0; padding: 7.5rem 0 3rem; }
+      .work-cta { padding: 4rem 0; }
+      .case-study-panel { -webkit-backdrop-filter: none; backdrop-filter: none; }
       .case-study-header { flex-direction: column; align-items: flex-start; }
     }
     @media (max-width: 600px) {
       .project-metrics { grid-template-columns: repeat(3,1fr); }
+      .project-card-header, .project-card-footer { padding: 1rem 1.25rem; }
+      .project-card-footer { flex-wrap: wrap; }
+      .project-card-body { padding: 1.25rem; }
+      .project-metric { padding: 0.6rem 0.4rem; }
+      .project-metric-label { font-size: 0.58rem; }
+      .case-study-section { padding-bottom: 4rem; }
+      .case-study-name { font-size: 0.95rem; }
+      .case-live-badge { letter-spacing: 0.06em; }
+      .project-link { padding: 0.6rem 1rem; }
       .case-study-header { padding: 1.5rem; }
       .case-col { padding: 1.5rem; }
     }
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <!-- ═══════════════════════════════════════════
      NAVIGATION
 ═══════════════════════════════════════════ -->
 <nav id="navbar">
   <div class="nav-inner">
-    <a class="nav-logo" href="#" onclick="showPage('home');return false;">
+    <a class="nav-logo" href="/" onclick="showPage('home');return false;">
       <img src="images/nexus_logo.svg" alt="Nexus Digital Solutions" />
       <div class="nav-logo-text">
         <span class="nav-logo-main">NEXUS</span>
@@ -413,10 +444,10 @@
 
     <ul class="nav-links">
       <li><a href="about.html">About</a></li>
-      <li><a href="#" id="nav-services" onclick="showPage('home');scrollToSection('services');return false;">Services</a></li>
-      <li><a href="#" id="nav-why" onclick="showPage('home');scrollToSection('why');return false;">Why Nexus</a></li>
-      <li><a href="#" id="nav-work" onclick="showPage('work');return false;">Our Work</a></li>
-      <li><a href="#" id="nav-contact" onclick="showPage('home');scrollToSection('contact');return false;">Contact</a></li>
+      <li><a href="/#services" id="nav-services" onclick="showPage('home');scrollToSection('services');return false;">Services</a></li>
+      <li><a href="/#why" id="nav-why" onclick="showPage('home');scrollToSection('why');return false;">Why Nexus</a></li>
+      <li><a href="/work" id="nav-work" onclick="showPage('work');return false;">Our Work</a></li>
+      <li><a href="/#contact" id="nav-contact" onclick="showPage('home');scrollToSection('contact');return false;">Contact</a></li>
     </ul>
 
     <div class="nav-right">
@@ -424,10 +455,10 @@
         <div class="nav-status-dot"></div>
         <span>Online</span>
       </div>
-      <a class="nav-cta" href="#" onclick="showPage('home');scrollToSection('consult');return false;">Get in Touch</a>
-      <div class="hamburger" id="hamburger" aria-label="Open menu" role="button" tabindex="0">
+      <a class="nav-cta" href="/#consult" onclick="showPage('home');scrollToSection('consult');return false;">Get in Touch</a>
+      <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
         <span></span><span></span><span></span>
-      </div>
+      </button>
     </div>
   </div>
 </nav>
@@ -435,18 +466,19 @@
 <!-- Mobile Menu -->
 <div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Navigation menu">
   <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
-  <div class="mobile-nav-header">// NEXUS_NAV_MENU</div>
+  <div class="mobile-nav-header">// Menu</div>
   <a href="about.html" class="mobile-link">About</a>
-  <a href="#" class="mobile-link" onclick="showPage('home');scrollToSection('services');closeMenu();return false;">Services</a>
-  <a href="#" class="mobile-link" onclick="showPage('home');scrollToSection('why');closeMenu();return false;">Why Nexus</a>
-  <a href="#" class="mobile-link" onclick="showPage('work');closeMenu();return false;">Our Work</a>
-  <a href="#" class="mobile-link" onclick="showPage('home');scrollToSection('contact');closeMenu();return false;">Contact</a>
+  <a href="/#services" class="mobile-link" onclick="showPage('home');scrollToSection('services');closeMenu();return false;">Services</a>
+  <a href="/#why" class="mobile-link" onclick="showPage('home');scrollToSection('why');closeMenu();return false;">Why Nexus</a>
+  <a href="/work" class="mobile-link" onclick="showPage('work');closeMenu();return false;">Our Work</a>
+  <a href="/#contact" class="mobile-link" onclick="showPage('home');scrollToSection('contact');closeMenu();return false;">Contact</a>
 </div>
 
 
 <!-- ═══════════════════════════════════════════
      PAGE: HOME
 ═══════════════════════════════════════════ -->
+<main id="main">
 <div class="nx-page nx-active" id="nx-home">
 
 <!-- HERO -->
@@ -643,7 +675,7 @@
       </div>
       <div class="stats-panel fade-up">
         <div class="stats-panel-header">
-          <div class="stats-panel-title">// NEXUS_METRICS</div>
+          <div class="stats-panel-title">// At a glance</div>
           <div class="stats-dots" aria-hidden="true"><div class="stats-dot"></div><div class="stats-dot"></div><div class="stats-dot"></div></div>
         </div>
         <div class="stats-grid">
@@ -760,7 +792,7 @@
       <div class="consult-panel fade-up">
 
         <div class="consult-header">
-          <div class="consult-eyebrow">NEXUS_CONSULT_REQUEST</div>
+          <div class="consult-eyebrow">Free Consultation</div>
           <h3 class="consult-title" id="consultTitle">Step 1 — Your Priorities</h3>
 
           <div class="consult-steps" aria-hidden="true">
@@ -920,7 +952,7 @@
     <div class="work-hero-orb-2" aria-hidden="true"></div>
     <div class="container work-hero-inner">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="#" onclick="showPage('home');return false;">Home</a>
+        <a href="/" onclick="showPage('home');return false;">Home</a>
         <span aria-hidden="true">›</span>
         <span aria-current="page">Our Work</span>
       </nav>
@@ -1611,7 +1643,7 @@
   <!-- Work Page CTA -->
   <section class="work-cta">
     <div class="container" style="position:relative;z-index:1;">
-      <div class="tag" style="margin-bottom:1.5rem;">// NEXT_PROJECT</div>
+      <div class="tag" style="margin-bottom:1.5rem;">Next Project</div>
       <h2 class="section-title">Want to Be Our<br><span class="accent">Next</span> Case Study?</h2>
       <p style="color:var(--muted);max-width:480px;margin:0 auto 2rem;font-size:0.95rem;">We're ready to build your next digital product — from concept to deployment.</p>
       <div class="cta-actions">
@@ -1627,6 +1659,7 @@
   </section>
 
 </div><!-- end #nx-work -->
+</main>
 
 
 <!-- ═══════════════════════════════════════════
@@ -1636,7 +1669,7 @@
   <div class="container">
     <div class="footer-inner">
       <div class="footer-logo"><img src="images/nexus_logo.svg" alt="Nexus Digital Solutions" /></div>
-      <div class="footer-copy">© 2026 Nexus Digital Solutions · Lusaka, Zambia<br>Connecting the Dots. Building the Future.</div>
+      <div class="footer-copy">© 2026 Nexus Digital Solutions · Lusaka, Zambia<br>Connecting the Dots. Building the Future.<br><button type="button" class="footer-link-btn" data-consent-reopen>Cookie settings</button></div>
       <div class="footer-pacra">PACRA Registered Business Name</div>
     </div>
   </div>
@@ -1657,7 +1690,24 @@
   ═══════════════════════════════════ */
   var currentPage = 'home';
 
-  window.showPage = function(page) {
+  /* Real URLs for each view (served by vercel.json rewrite): / and /work */
+  var ORIGIN = 'https://nexus-digital-solution.vercel.app';
+  var PAGES = {
+    home: {
+      path: '/',
+      title: 'Nexus Digital Solutions | Connecting the Dots. Building the Future.',
+      desc: 'Nexus Digital Solutions is a PACRA-registered Zambian technology company building innovative digital products and services for Africa. Lusaka, Zambia.'
+    },
+    work: {
+      path: '/work',
+      title: 'Our Work | Nexus Digital Solutions',
+      desc: 'Client projects and case studies from Nexus Digital Solutions: Nexus Flow OS, BusLink, TZDA, Elevate Women in Agroecology and Throne Fellowship.'
+    }
+  };
+
+  window.showPage = function(page, opts) {
+    opts = opts || {};
+    document.documentElement.classList.remove('route-work');
     // hide all pages
     var pages = document.querySelectorAll('.nx-page');
     pages.forEach(function(p) { p.classList.remove('nx-active'); });
@@ -1672,12 +1722,24 @@
     // update nav active state
     document.querySelectorAll('.nav-links a').forEach(function(a) {
       a.classList.remove('nx-nav-active');
+      a.removeAttribute('aria-current');
     });
     var navEl = document.getElementById('nav-' + page);
-    if (navEl) navEl.classList.add('nx-nav-active');
+    if (navEl) { navEl.classList.add('nx-nav-active'); navEl.setAttribute('aria-current', 'page'); }
+
+    // real URL, title, description and canonical for the active view
+    var meta = PAGES[page] || PAGES.home;
+    document.title = meta.title;
+    var descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.desc);
+    var canon = document.getElementById('canonicalLink');
+    if (canon) canon.setAttribute('href', ORIGIN + meta.path);
+    if (!opts.noPush && location.pathname !== meta.path) {
+      try { history.pushState({ page: page }, '', meta.path); } catch (err) { /* file:// preview: ignore */ }
+    }
 
     // scroll to top
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!opts.noScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
 
     // re-trigger fade-up animations on work page
     if (page === 'work') {
@@ -1702,7 +1764,7 @@
 
     // GA page view tracking
     if (typeof gtag !== 'undefined') {
-      gtag('event', 'page_view', { page_title: page, page_path: '/' + page });
+      if (!opts.initial) gtag('event', 'page_view', { page_title: document.title, page_path: (PAGES[page] || PAGES.home).path });
     }
   };
 
@@ -1721,6 +1783,15 @@
     }
   };
 
+  /* browser back/forward between / and /work */
+  window.addEventListener('popstate', function() {
+    showPage(/^\/work\/?$/.test(location.pathname) ? 'work' : 'home', { noPush: true });
+  });
+  /* direct visit to /work */
+  if (/^\/work\/?$/.test(location.pathname)) {
+    showPage('work', { noPush: true, noScroll: true, initial: true });
+  }
+
   /* ── Navbar scroll ── */
   var navbar = document.getElementById('navbar');
   var lastScroll = 0;
@@ -1735,19 +1806,37 @@
   var mobileNav = document.getElementById('mobileNav');
   var mobileClose = document.getElementById('mobileClose');
 
+  var lastFocus = null;
+  function menuFocusables() { return mobileNav.querySelectorAll('a[href], button:not([disabled])'); }
+  function trapTab(e) {
+    if (e.key !== 'Tab' || !mobileNav.classList.contains('open')) return;
+    var f = menuFocusables();
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
   function openMenu() {
+    lastFocus = document.activeElement;
     mobileNav.classList.add('open');
     hamburger.classList.add('open');
+    hamburger.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    mobileClose.focus();
   }
   window.closeMenu = function() {
+    if (!mobileNav.classList.contains('open')) return;
     mobileNav.classList.remove('open');
     hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
   };
+  document.addEventListener('keydown', trapTab);
 
   hamburger.addEventListener('click', openMenu);
-  hamburger.addEventListener('keydown', function(e) { if(e.key==='Enter'||e.key===' ') openMenu(); });
   mobileClose.addEventListener('click', closeMenu);
   document.querySelectorAll('.mobile-link').forEach(function(l) {
     l.addEventListener('click', closeMenu);
@@ -1768,16 +1857,21 @@
     homeObserver.observe(el);
   });
 
-  /* ── Active nav highlight on scroll (home only) ── */
+  /* ── Active nav highlight on scroll (home only) — throttled to one check per frame ── */
   var sections = document.querySelectorAll('#nx-home section[id]');
   var navLinks = document.querySelectorAll('.nav-links a[onclick*="scrollToSection"]');
+  var navTicking = false;
   window.addEventListener('scroll', function() {
-    if (currentPage !== 'home') return;
-    var current = '';
-    sections.forEach(function(s) { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
-    navLinks.forEach(function(a) {
-      var matches = a.getAttribute('onclick') && a.getAttribute('onclick').includes("'" + current + "'");
-      a.style.color = matches ? 'var(--cyan)' : '';
+    if (navTicking || currentPage !== 'home') return;
+    navTicking = true;
+    requestAnimationFrame(function() {
+      var current = '';
+      sections.forEach(function(s) { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+      navLinks.forEach(function(a) {
+        var matches = a.getAttribute('onclick') && a.getAttribute('onclick').includes("'" + current + "'");
+        a.style.color = matches ? 'var(--cyan)' : '';
+      });
+      navTicking = false;
     });
   }, { passive: true });
 
@@ -1801,9 +1895,13 @@
       submitBtn.disabled = true;
 
       try {
-        var res = await fetch('https://formspree.io/f/mkoynllz', {
+        var data = new FormData(form);
+        data.set('form_type', 'contact');
+        data.set('_subject', 'New Contact Message — Nexus Digital Solutions');
+        var endpoint = (window.NEXUS && window.NEXUS.formEndpoint) || form.action;
+        var res = await fetch(endpoint, {
           method: 'POST',
-          body: new FormData(form),
+          body: data,
           headers: { 'Accept': 'application/json' }
         });
         if (res.ok) {
@@ -1828,11 +1926,12 @@
   var canvas = document.getElementById('codeCanvas');
   if (canvas) {
     var ctx = canvas.getContext('2d');
-    var cols, drops, rafId;
+    var cols, drops, rafId, STEP = 22;
+    var lite = window.matchMedia('(max-width: 900px)');
     function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      cols = Math.floor(canvas.width / 22);
+      canvas.width = canvas.parentElement.offsetWidth || window.innerWidth;
+      canvas.height = canvas.parentElement.offsetHeight || window.innerHeight;
+      STEP = lite.matches ? 30 : 22; cols = Math.floor(canvas.width / STEP);
       drops = Array(cols).fill(1).map(function() { return Math.random() * -50; });
     }
     var chars = '01アイウエオカキクケコNEXUSZAMBIA<>{}[]|\\/-_=+';
@@ -1843,25 +1942,52 @@
       ctx.font = '13px "Space Mono", monospace';
       for (var i = 0; i < drops.length; i++) {
         var char = chars[Math.floor(Math.random() * chars.length)];
-        ctx.fillText(char, i * 22, drops[i] * 22);
-        if (drops[i] * 22 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        ctx.fillText(char, i * STEP, drops[i] * STEP);
+        if (drops[i] * STEP > canvas.height && Math.random() > 0.975) drops[i] = 0;
         drops[i] += 0.4;
       }
-      rafId = requestAnimationFrame(draw);
     }
-    if (window.matchMedia('(min-width: 900px)').matches) {
+    /* Performance: ~20fps cap, only runs while the hero is visible, on wide
+       screens, and when the user hasn't asked for reduced motion. */
+    var wideMQ = { matches: true };  /* now runs on phones too */
+    var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var heroVisible = true, running = false, lastFrame = 0, resizeTimer;
+
+    function loop(ts) {
+      if (!running) return;
+      rafId = requestAnimationFrame(loop);
+      if (ts - lastFrame < (lite.matches ? 66 : 50)) return;
+      lastFrame = ts;
+      if (canvas.offsetParent !== null) draw();   // skip while the home page is hidden
+    }
+    function start() {
+      if (running || !wideMQ.matches || reduceMQ.matches || !heroVisible || document.hidden) return;
       resize();
-      draw();
-      window.addEventListener('resize', function() {
-        cancelAnimationFrame(rafId);
-        resize();
-        draw();
-      }, { passive: true });
+      running = true;
+      rafId = requestAnimationFrame(loop);
     }
+    function stop() { running = false; cancelAnimationFrame(rafId); }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries) {
+        heroVisible = entries[0].isIntersecting;
+        heroVisible ? start() : stop();
+      }).observe(canvas.parentElement);
+    }
+    document.addEventListener('visibilitychange', function() { document.hidden ? stop() : start(); });
+    window.addEventListener('resize', function() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function() {
+        stop();
+        if (wideMQ.matches) start();
+      }, 200);
+    }, { passive: true });
+    start();
   }
 
 })();
 </script>
 <script src="js/consultation-form.js"></script>
+<script src="js/consent.js"></script>
 </body>
 </html>
